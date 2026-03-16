@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BedDouble, Plus, User, Calendar, Building, Search, Eye } from 'lucide-react';
+import { BedDouble, Plus, User, Search, Eye } from 'lucide-react';
 import { Card, Badge, Button, Modal, Input, Tabs, Pagination } from '../components/ui';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';

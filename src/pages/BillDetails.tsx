@@ -1,8 +1,8 @@
 import React, { useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { 
-  ArrowLeft, User, CreditCard, Calendar, Printer, Download, Plus,
-  CheckCircle, Clock, AlertTriangle, Receipt, Banknote, Smartphone
+  ArrowLeft, Printer, Download, CreditCard,
+  CheckCircle, AlertTriangle, Receipt, Banknote, Smartphone
 } from 'lucide-react';
 import { Button, Card, Badge, Modal, Input } from '../components/ui';
 import { useData } from '../context/DataContext';

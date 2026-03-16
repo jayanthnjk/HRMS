@@ -1,10 +1,10 @@
 import React, { useState, useMemo } from 'react';
 import { 
-  FlaskConical, Search, Clock, Check, AlertCircle, FileText, Plus, Filter,
-  Beaker, Droplets, Activity, Download, Upload, Eye, Printer, Send,
-  CheckCircle2, XCircle, AlertTriangle, Microscope, Thermometer, Heart,
-  ClipboardList, User, Calendar, ChevronRight, MoreVertical, RefreshCw,
-  Barcode, TestTube, Syringe, FileCheck, History, TrendingUp, Package
+  FlaskConical, Search, Clock, AlertCircle, Plus,
+  Beaker, Droplets, Activity, Download, Eye, Printer, Send,
+  CheckCircle2, XCircle, AlertTriangle, Microscope,
+  User, Calendar, RefreshCw,
+  Barcode, TestTube, Syringe, FileCheck, History, TrendingUp
 } from 'lucide-react';
 import { Card, Badge, Button, Tabs, Modal, Pagination } from '../components/ui';
 import { useData } from '../context/DataContext';
@@ -41,7 +41,7 @@ export const Laboratory: React.FC = () => {
   const [activeTab, setActiveTab] = useState('worklist');
   const [search, setSearch] = useState('');
   const [selectedTest, setSelectedTest] = useState<LabTest | null>(null);
-  const [viewMode, setViewMode] = useState<'list' | 'kanban'>('list');
+  const [, _setViewMode] = useState<'list' | 'kanban'>('list');
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [filterCategory, setFilterCategory] = useState('all');
@@ -75,11 +75,11 @@ export const Laboratory: React.FC = () => {
   const canUpdate = user ? hasPermission(user.role, 'lab', 'update') : false;
   const canCreate = user ? hasPermission(user.role, 'lab', 'create') : false;
   const isDoctor = user?.role === 'doctor';
-  const isLabTech = user?.role === 'lab_technician';
+  void (user?.role === 'lab_technician'); // _isLabTech available for future use
   const isPatient = user?.role === 'patient';
 
   // Get current doctor info if logged in as doctor
-  const currentDoctor = isDoctor ? doctors.find(d => d.userId === user?.id) : null;
+  const currentDoctor = isDoctor ? doctors.find(d => d.email === user?.email) : null;
 
   // Filter tests based on user role - doctors only see their own orders, patients only see their own tests
   const roleFilteredTests = useMemo(() => {

@@ -3,7 +3,7 @@ import {
   Users, Calendar, BedDouble, AlertTriangle, Scissors, FlaskConical,
   Radio, IndianRupee, Package, Clock, Activity, TrendingUp, Sparkles,
   Stethoscope, Heart, FileText, CreditCard, Pill, TestTube, UserCheck,
-  ClipboardList, DollarSign, Briefcase, Star, Award, Bell, Shield
+  ClipboardList, DollarSign, Briefcase, Star, Award
 } from 'lucide-react';
 import { StatCard, Card } from '../components/ui';
 import { useData } from '../context/DataContext';
@@ -82,7 +82,7 @@ const AdminDashboard: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card title="Today's Appointments" action={<span className="text-xs text-cyan-600 font-semibold cursor-pointer hover:text-cyan-700">View All →</span>} className="!p-0" padding="none">
           <div className="p-5 space-y-3">
-            {todayAppointments.slice(0, 5).map((apt, idx) => (
+            {todayAppointments.slice(0, 5).map((apt) => (
               <div key={apt.id} className="group flex items-center justify-between p-4 bg-gradient-to-r from-slate-50/80 to-white rounded-xl border border-slate-100 hover:border-cyan-200 hover:shadow-lg transition-all">
                 <div className="flex items-center gap-4">
                   <div className={`w-3 h-3 rounded-full shadow-lg ${apt.status === 'completed' ? 'bg-emerald-500' : apt.status === 'in-progress' ? 'bg-amber-500 animate-pulse' : 'bg-cyan-500'}`} />
@@ -213,7 +213,7 @@ const DoctorDashboard: React.FC = () => {
   const { appointments, labTests } = useData();
   const { user } = useAuth();
   const todayAppointments = appointments.filter(a => a.date === new Date().toISOString().split('T')[0] && a.doctorName === user?.name);
-  const myPendingLabs = labTests.filter(t => t.status === 'pending' || t.status === 'in-progress');
+  const myPendingLabs = labTests.filter(t => t.status === 'sample-collected' || t.status === 'processing');
 
   const stats = [
     { title: "Today's Patients", value: todayAppointments.length, icon: <Users className="w-5 h-5" />, color: 'cyan' as const },
@@ -330,10 +330,10 @@ const NurseDashboard: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-slate-800">{patient.patientName}</p>
-                    <p className="text-xs text-slate-500">Bed: {patient.bedNumber} • {patient.ward}</p>
+                    <p className="text-xs text-slate-500">Bed: {patient.bedNumber} • {patient.department}</p>
                   </div>
                 </div>
-                <span className={`text-xs px-3 py-1.5 rounded-full font-medium ${patient.status === 'critical' ? 'bg-rose-100 text-rose-700' : 'bg-cyan-100 text-cyan-700'}`}>{patient.status}</span>
+                <span className={`text-xs px-3 py-1.5 rounded-full font-medium ${patient.status === 'admitted' ? 'bg-cyan-100 text-cyan-700' : 'bg-emerald-100 text-emerald-700'}`}>{patient.status}</span>
               </div>
             ))}
           </div>
@@ -436,8 +436,8 @@ const ReceptionistDashboard: React.FC = () => {
 // Lab Technician Dashboard
 const LabTechDashboard: React.FC = () => {
   const { labTests } = useData();
-  const pendingTests = labTests.filter(t => t.status === 'pending' || t.status === 'sample-collected');
-  const inProgressTests = labTests.filter(t => t.status === 'in-progress');
+  const pendingTests = labTests.filter(t => t.status === 'ordered' || t.status === 'sample-collected');
+  const inProgressTests = labTests.filter(t => t.status === 'processing');
 
   const stats = [
     { title: 'Pending Tests', value: pendingTests.length, icon: <FlaskConical className="w-5 h-5" />, color: 'amber' as const },
@@ -800,7 +800,7 @@ const FinanceDashboard: React.FC = () => {
 
 // Patient Dashboard
 const PatientDashboard: React.FC = () => {
-  const { user } = useAuth();
+  useAuth(); // Keep for potential future use
   
   const stats = [
     { title: 'Upcoming Appointments', value: 2, icon: <Calendar className="w-5 h-5" />, color: 'cyan' as const },

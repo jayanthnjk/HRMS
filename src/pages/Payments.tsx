@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import {
-  CreditCard, Search, IndianRupee, Smartphone, QrCode, CheckCircle2,
-  XCircle, Clock, RefreshCw, Download, Filter, ArrowUpRight, Wallet
+  CreditCard, Search, IndianRupee, Smartphone, CheckCircle2,
+  XCircle, Clock, RefreshCw, Download, ArrowUpRight, Wallet
 } from 'lucide-react';
 import { Card, Badge, Button, Tabs, Modal } from '../components/ui';
 import { useData } from '../context/DataContext';

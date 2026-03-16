@@ -5,7 +5,7 @@ import {
   Bell, Settings, Star, Gift, Phone, Video, MessageSquare, ChevronRight,
   Activity, Thermometer, Droplets, TrendingUp, TrendingDown, Minus, History
 } from 'lucide-react';
-import { Card, Badge, Button, Tabs, Modal } from '../components/ui';
+import { Card, Badge, Button, Modal } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 
@@ -24,7 +24,7 @@ export const PatientPortal: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { appointments, bills, labTests } = useData();
-  const [activeTab, setActiveTab] = useState('overview');
+  const [, _setActiveTab] = useState('overview');
   const [showHealthHistoryModal, setShowHealthHistoryModal] = useState(false);
   const [selectedMetric, setSelectedMetric] = useState<string>('bp');
 
@@ -73,7 +73,8 @@ export const PatientPortal: React.FC = () => {
   const pendingBills = myBills.filter(b => b.status === 'pending' || b.status === 'partial').slice(0, 3);
   const recentReports = myLabTests.filter(t => t.status === 'completed').slice(0, 5);
 
-  const tabs = [
+  // tabs available for future use
+  void [
     { id: 'overview', label: 'Overview' },
     { id: 'appointments', label: 'Appointments' },
     { id: 'records', label: 'Medical Records' },

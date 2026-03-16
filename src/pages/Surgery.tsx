@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Scissors, Clock, User, Calendar, Play, Check, AlertCircle } from 'lucide-react';
+import { Scissors, Calendar } from 'lucide-react';
 import { Card, Badge, Button, Tabs } from '../components/ui';
 import { useData } from '../context/DataContext';
 

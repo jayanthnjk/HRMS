@@ -3,7 +3,7 @@
 // SMS, Email, WhatsApp Integration
 // ============================================
 
-import { CommunicationLog, CommunicationType, CommunicationTemplate, WhatsAppMessage } from '../types';
+import { CommunicationLog, CommunicationType, CommunicationTemplate } from '../types';
 
 const simulateDelay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -11,7 +11,7 @@ const simulateDelay = (ms: number) => new Promise(resolve => setTimeout(resolve,
 // SMS SERVICE
 // ============================================
 export const smsService = {
-  async send(phone: string, message: string, templateId?: string): Promise<{ success: boolean; messageId: string; error?: string }> {
+  async send(_phone: string, _message: string, _templateId?: string): Promise<{ success: boolean; messageId: string; error?: string }> {
     await simulateDelay(300);
     // In production, integrate with Twilio/MSG91/TextLocal
     return {
@@ -25,7 +25,7 @@ export const smsService = {
     return { success: true, sent: recipients.length, failed: 0 };
   },
 
-  async getDeliveryStatus(messageId: string): Promise<{ status: 'pending' | 'sent' | 'delivered' | 'failed' }> {
+  async getDeliveryStatus(_messageId: string): Promise<{ status: 'pending' | 'sent' | 'delivered' | 'failed' }> {
     await simulateDelay(200);
     return { status: 'delivered' };
   },
@@ -35,7 +35,7 @@ export const smsService = {
 // EMAIL SERVICE
 // ============================================
 export const emailService = {
-  async send(to: string, subject: string, body: string, attachments?: string[]): Promise<{ success: boolean; messageId: string; error?: string }> {
+  async send(_to: string, _subject: string, _body: string, _attachments?: string[]): Promise<{ success: boolean; messageId: string; error?: string }> {
     await simulateDelay(400);
     // In production, integrate with SendGrid/AWS SES/SMTP
     return {
@@ -44,7 +44,7 @@ export const emailService = {
     };
   },
 
-  async sendTemplate(to: string, templateId: string, variables: Record<string, string>): Promise<{ success: boolean; messageId: string }> {
+  async sendTemplate(_to: string, _templateId: string, _variables: Record<string, string>): Promise<{ success: boolean; messageId: string }> {
     await simulateDelay(400);
     return {
       success: true,
@@ -62,7 +62,7 @@ export const emailService = {
 // WHATSAPP SERVICE
 // ============================================
 export const whatsappService = {
-  async sendText(phone: string, message: string): Promise<{ success: boolean; messageId: string; error?: string }> {
+  async sendText(_phone: string, _message: string): Promise<{ success: boolean; messageId: string; error?: string }> {
     await simulateDelay(350);
     // In production, integrate with Twilio WhatsApp/Gupshup/Meta Business API
     return {
@@ -71,7 +71,7 @@ export const whatsappService = {
     };
   },
 
-  async sendTemplate(phone: string, templateName: string, variables: string[]): Promise<{ success: boolean; messageId: string }> {
+  async sendTemplate(_phone: string, _templateName: string, _variables: string[]): Promise<{ success: boolean; messageId: string }> {
     await simulateDelay(350);
     return {
       success: true,
@@ -79,7 +79,7 @@ export const whatsappService = {
     };
   },
 
-  async sendDocument(phone: string, documentUrl: string, caption?: string): Promise<{ success: boolean; messageId: string }> {
+  async sendDocument(_phone: string, _documentUrl: string, _caption?: string): Promise<{ success: boolean; messageId: string }> {
     await simulateDelay(500);
     return {
       success: true,
@@ -87,7 +87,7 @@ export const whatsappService = {
     };
   },
 
-  async sendImage(phone: string, imageUrl: string, caption?: string): Promise<{ success: boolean; messageId: string }> {
+  async sendImage(_phone: string, _imageUrl: string, _caption?: string): Promise<{ success: boolean; messageId: string }> {
     await simulateDelay(400);
     return {
       success: true,
@@ -95,7 +95,7 @@ export const whatsappService = {
     };
   },
 
-  async getMessageStatus(messageId: string): Promise<{ status: 'sent' | 'delivered' | 'read' | 'failed' }> {
+  async getMessageStatus(_messageId: string): Promise<{ status: 'sent' | 'delivered' | 'read' | 'failed' }> {
     await simulateDelay(200);
     return { status: 'delivered' };
   },
@@ -271,7 +271,7 @@ export const communicationService = {
   async sendLabReportNotification(
     patient: { name: string; phone: string; email: string },
     testName: string,
-    reportUrl?: string
+    _reportUrl?: string
   ): Promise<CommunicationLog> {
     return this.sendFromTemplate('lab_report_ready', patient, {
       patientName: patient.name,

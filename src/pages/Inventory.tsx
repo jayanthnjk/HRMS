@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Package, Search, Plus, AlertTriangle, Edit, Trash2, FlaskConical, Pill } from 'lucide-react';
+import { Package, Search, Plus, Edit, FlaskConical, Pill } from 'lucide-react';
 import { Card, Badge, Button, Tabs, Modal, Input, Pagination } from '../components/ui';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';

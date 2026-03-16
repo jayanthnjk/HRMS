@@ -8,6 +8,8 @@ interface CardProps {
   variant?: 'default' | 'glass' | 'gradient';
   hover?: boolean;
   padding?: 'none' | 'sm' | 'md' | 'lg';
+  onClick?: () => void;
+  ref?: React.RefObject<HTMLDivElement>;
 }
 
 export const Card: React.FC<CardProps> = ({ 
@@ -17,7 +19,9 @@ export const Card: React.FC<CardProps> = ({
   action,
   variant = 'default',
   hover = true,
-  padding = 'md'
+  padding = 'md',
+  onClick,
+  ref
 }) => {
   const baseStyles = 'rounded-2xl overflow-hidden transition-all duration-300';
   
@@ -37,7 +41,11 @@ export const Card: React.FC<CardProps> = ({
   };
 
   return (
-    <div className={`${baseStyles} ${variantStyles[variant]} ${hoverStyles} ${className}`}>
+    <div 
+      ref={ref}
+      className={`${baseStyles} ${variantStyles[variant]} ${hoverStyles} ${className} ${onClick ? 'cursor-pointer' : ''}`}
+      onClick={onClick}
+    >
       {(title || action) && (
         <div className="px-5 py-4 border-b border-slate-100/80 flex items-center justify-between bg-gradient-to-r from-slate-50/50 to-white/50">
           {title && <h3 className="text-sm font-bold text-slate-800 tracking-tight">{title}</h3>}

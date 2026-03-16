@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import {
-  MessageSquare, Mail, Phone, Send, Search, CheckCircle2, Clock, XCircle,
-  FileText, Users, Bell, Settings, Plus, Eye, RefreshCw
+  Mail, Phone, Send, Search, CheckCircle2, XCircle, Clock, Users,
+  FileText, Bell, Plus, Eye, RefreshCw
 } from 'lucide-react';
 import { Card, Badge, Button, Tabs, Modal } from '../components/ui';
 import { useData } from '../context/DataContext';
@@ -41,7 +41,7 @@ const typeColors: Record<CommunicationType, string> = {
 };
 
 export const Communications: React.FC = () => {
-  const { patients, appointments } = useData();
+  useData(); // Keep for potential future use
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('logs');
   const [search, setSearch] = useState('');
@@ -50,7 +50,7 @@ export const Communications: React.FC = () => {
   const [templates] = useState<CommunicationTemplate[]>(defaultTemplates);
   const [showComposeModal, setShowComposeModal] = useState(false);
   const [showTemplateModal, setShowTemplateModal] = useState(false);
-  const [selectedTemplate, setSelectedTemplate] = useState<CommunicationTemplate | null>(null);
+  const [, setSelectedTemplate] = useState<CommunicationTemplate | null>(null);
   
   // Permission checks
   const canCreate = user ? hasPermission(user.role, 'communications', 'create') : false;

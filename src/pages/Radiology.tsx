@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { 
-  Radio, Search, FileText, Image, Clock, Plus, Download, Eye, Printer,
-  CheckCircle2, XCircle, AlertTriangle, AlertCircle, RefreshCw, Send,
-  User, Calendar, Filter, Scan, Monitor, Zap, Activity, Upload, Camera
+  Radio, Search, FileText, Clock, Download, Eye, Printer,
+  CheckCircle2, AlertTriangle, RefreshCw, Send,
+  User, Calendar, Scan, Camera
 } from 'lucide-react';
 import { Card, Badge, Button, Tabs, Modal, Pagination } from '../components/ui';
 import { useData } from '../context/DataContext';
@@ -34,7 +34,7 @@ export const Radiology: React.FC = () => {
   // Modal states
   const [showReportModal, setShowReportModal] = useState(false);
   const [showViewModal, setShowViewModal] = useState(false);
-  const [showUploadModal, setShowUploadModal] = useState(false);
+  const [, _setShowUploadModal] = useState(false);
   
   // Report form state
   const [reportData, setReportData] = useState({
@@ -47,11 +47,11 @@ export const Radiology: React.FC = () => {
   // Permission checks
   const canUpdate = user ? hasPermission(user.role, 'radiology', 'update') : false;
   const isDoctor = user?.role === 'doctor';
-  const isRadiologist = user?.role === 'radiologist';
+  void (user?.role === 'radiologist'); // _isRadiologist available for future use
   const isPatient = user?.role === 'patient';
 
   // Get current doctor info if logged in as doctor
-  const currentDoctor = isDoctor ? doctors.find(d => d.userId === user?.id) : null;
+  const currentDoctor = isDoctor ? doctors.find(d => d.email === user?.email) : null;
 
   // Filter exams based on user role
   const roleFilteredExams = useMemo(() => {

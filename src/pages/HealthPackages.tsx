@@ -1,9 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Package, Search, Plus, Edit, Trash2, Eye, CheckCircle2, Clock,
-  Users, TrendingUp, Heart, Activity, Baby, Briefcase, Star,
-  ShoppingCart, X, CreditCard, Smartphone, Wallet, IndianRupee, Calendar, MapPin
+  Package, Search, Plus, Edit, Eye, CheckCircle2, Clock,
+  Heart, Activity, Baby, Briefcase, Star,
+  ShoppingCart, X, CreditCard, Smartphone, Wallet, Calendar, MapPin
 } from 'lucide-react';
 import { Card, Badge, Button, Tabs, Modal } from '../components/ui';
 import { HealthPackage, HealthPackageBooking, PaymentGateway } from '../types';
@@ -101,7 +101,9 @@ export const HealthPackages: React.FC = () => {
   // Permission checks
   const canCreate = user ? hasPermission(user.role, 'health-packages', 'create') : false;
   const canUpdate = user ? hasPermission(user.role, 'health-packages', 'update') : false;
+  // canDelete available for future use
   const canDelete = user ? hasPermission(user.role, 'health-packages', 'delete') : false;
+  void canDelete; // Available for future use
 
   // Cart functions
   const addToCart = (pkg: HealthPackage) => {

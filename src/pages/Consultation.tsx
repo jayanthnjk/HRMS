@@ -45,7 +45,7 @@ export const Consultation: React.FC = () => {
   const { appointmentId } = useParams<{ appointmentId: string }>();
   const navigate = useNavigate();
   const { appointments, patients, doctors, updateAppointment, addLabTest, addRadiologyExam } = useData();
-  const { user } = useAuth();
+  useAuth(); // Keep for potential future use
   const printRef = useRef<HTMLDivElement>(null);
 
   const [activeTab, setActiveTab] = useState('history');

@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { Pill, Search, AlertTriangle, Package, ShoppingCart, Plus, Minus } from 'lucide-react';
-import { Card, Badge, Button, Tabs, Modal, Input, Pagination } from '../components/ui';
+import { Search, ShoppingCart, Plus, Minus } from 'lucide-react';
+import { Card, Badge, Button, Tabs, Modal, Pagination } from '../components/ui';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
 import { hasPermission } from '../types/auth';

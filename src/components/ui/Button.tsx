@@ -1,7 +1,7 @@
 import React from 'react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'success';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'success' | 'error';
   size?: 'sm' | 'md' | 'lg';
   children: React.ReactNode;
   loading?: boolean;
@@ -40,6 +40,12 @@ export const Button: React.FC<ButtonProps> = ({
       focus:ring-slate-400
     `,
     danger: `
+      bg-gradient-to-r from-rose-600 via-rose-500 to-rose-400 text-white 
+      shadow-[0_4px_14px_rgba(244,63,94,0.35)]
+      hover:shadow-[0_8px_24px_rgba(244,63,94,0.45)] hover:-translate-y-0.5
+      focus:ring-rose-500
+    `,
+    error: `
       bg-gradient-to-r from-rose-600 via-rose-500 to-rose-400 text-white 
       shadow-[0_4px_14px_rgba(244,63,94,0.35)]
       hover:shadow-[0_8px_24px_rgba(244,63,94,0.45)] hover:-translate-y-0.5

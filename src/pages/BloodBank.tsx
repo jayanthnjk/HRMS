@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Droplets, Plus, AlertCircle, Check, Clock } from 'lucide-react';
+import { Droplets, Plus, Check } from 'lucide-react';
 import { Card, Badge, Button, Tabs, Modal, Input } from '../components/ui';
 import { useData } from '../context/DataContext';
 import { BloodGroup } from '../types';

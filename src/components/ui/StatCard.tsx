@@ -15,7 +15,8 @@ export const StatCard: React.FC<StatCardProps> = ({
   icon, 
   trend, 
   color = 'cyan',
-  variant = 'default'
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  variant: _variant = 'default'
 }) => {
   const iconBgColors = {
     cyan: 'bg-cyan-50 text-cyan-600 border-cyan-100',

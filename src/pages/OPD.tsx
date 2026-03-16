@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { Stethoscope, Clock, User, FileText, Pill, FlaskConical, Calendar } from 'lucide-react';
-import { Card, Badge, Button, Tabs } from '../components/ui';
+import { Stethoscope } from 'lucide-react';
+import { Card, Button, Tabs } from '../components/ui';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
 import { hasPermission } from '../types/auth';

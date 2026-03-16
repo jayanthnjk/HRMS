@@ -1,10 +1,10 @@
 import React, { useState, useMemo } from 'react';
 import { 
-  AlertTriangle, Plus, Clock, User, Activity, Siren, Heart, Thermometer,
-  Stethoscope, Bed, Truck, Phone, MapPin, FileText, ChevronRight,
-  CheckCircle2, XCircle, AlertCircle, Timer, Users, Building, Clipboard,
-  TrendingUp, ArrowRight, Eye, Edit3, Printer, Send, RefreshCw, Search,
-  Droplets, Wind, Scale, Ruler, Zap, Brain, Bone, Baby, UserPlus
+  AlertTriangle, Clock, Activity, Siren, Heart, Thermometer,
+  Bed, Truck, Phone, Printer,
+  CheckCircle2, XCircle, AlertCircle, Timer,
+  Eye, RefreshCw, Search,
+  Droplets, Wind, Scale
 } from 'lucide-react';
 import { Card, Badge, Button, Modal, Input, Tabs, Pagination } from '../components/ui';
 import { useData } from '../context/DataContext';
@@ -47,7 +47,7 @@ export const Emergency: React.FC = () => {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('active');
   const [showAddModal, setShowAddModal] = useState(false);
-  const [showTriageModal, setShowTriageModal] = useState(false);
+  const [, _setShowTriageModal] = useState(false);
   const [showVitalsModal, setShowVitalsModal] = useState(false);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
   const [showDispositionModal, setShowDispositionModal] = useState(false);
@@ -390,7 +390,7 @@ export const Emergency: React.FC = () => {
         {/* Cases List */}
         <div className="space-y-3">
           {paginatedCases.map(em => {
-            const triageConfig = getTriageConfig(em.triageLevel);
+            getTriageConfig(em.triageLevel); // Used for side effects
             const waitTime = getWaitTime(em.arrivalTime);
             
             return (

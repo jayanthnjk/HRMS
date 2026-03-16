@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import {
-  Star, Gift, Users, TrendingUp, Search, Award, Crown, Gem,
-  ArrowUpRight, ArrowDownRight, Clock, CheckCircle2, Plus
+  Star, Gift, Search, Award, Crown, Gem,
+  ArrowUpRight, ArrowDownRight, Clock, Plus
 } from 'lucide-react';
 import { Card, Badge, Button, Tabs, Modal } from '../components/ui';
 import { LoyaltyProgram, LoyaltyTransaction, LoyaltyReward } from '../types';

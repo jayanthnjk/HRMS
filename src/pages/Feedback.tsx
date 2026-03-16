@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import {
-  Star, MessageSquare, Search, ThumbsUp, ThumbsDown, TrendingUp,
-  Filter, Eye, Reply, CheckCircle2, Clock, BarChart3
+  Star, Search, ThumbsUp, ThumbsDown,
+  Eye, Reply, CheckCircle2
 } from 'lucide-react';
 import { Card, Badge, Button, Tabs, Modal } from '../components/ui';
 import { PatientFeedback } from '../types';

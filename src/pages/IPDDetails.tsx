@@ -2,8 +2,8 @@ import React, { useState, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { 
   ArrowLeft, User, Bed, Calendar, Stethoscope, Pill, TestTube, FileText,
-  CreditCard, Clock, Plus, Edit, Printer, Download, Activity, Heart,
-  Thermometer, AlertTriangle, CheckCircle, XCircle
+  CreditCard, Clock, Plus, Printer, Activity, Heart,
+  Thermometer, AlertTriangle
 } from 'lucide-react';
 import { Button, Card, Badge, Tabs, Modal, Input } from '../components/ui';
 import { useData } from '../context/DataContext';
@@ -32,7 +32,7 @@ interface VitalRecord {
 export const IPDDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { ipdAdmissions, patients, doctors, labTests, radiologyExams, bills, medicines, updateIPDAdmission } = useData();
+  const { ipdAdmissions, patients, doctors, labTests, radiologyExams, bills, updateIPDAdmission } = useData();
   const [activeTab, setActiveTab] = useState('overview');
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const [showAddVitalModal, setShowAddVitalModal] = useState(false);
@@ -180,7 +180,7 @@ export const IPDDetails: React.FC = () => {
             <div className="flex items-center gap-2"><Stethoscope className="w-4 h-4 text-slate-400" /><span>{doctor?.name}</span></div>
           </div>
 
-          {patient.allergies?.length > 0 && (
+          {patient?.allergies && patient.allergies.length > 0 && (
             <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg">
               <div className="flex items-center gap-2 text-amber-700 text-sm font-medium mb-2">
                 <AlertTriangle className="w-4 h-4" /> Allergies

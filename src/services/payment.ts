@@ -18,13 +18,33 @@ const simulateDelay = (ms: number) => new Promise(resolve => setTimeout(resolve,
 
 // Generate unique transaction ID
 const generateTransactionId = (gateway: PaymentGateway): string => {
-  const prefix = { razorpay: 'pay_', paytm: 'PAYTM', phonepe: 'PP', gpay: 'GP' }[gateway] || 'TXN';
+  const prefixMap: Record<PaymentGateway, string> = { 
+    razorpay: 'pay_', 
+    paytm: 'PAYTM', 
+    phonepe: 'PP', 
+    gpay: 'GP',
+    card: 'CARD',
+    cash: 'CASH',
+    insurance: 'INS',
+    netbanking: 'NB'
+  };
+  const prefix = prefixMap[gateway] || 'TXN';
   return `${prefix}${Date.now()}${Math.random().toString(36).substr(2, 9)}`;
 };
 
 // Generate order ID
 const generateOrderId = (gateway: PaymentGateway): string => {
-  const prefix = { razorpay: 'order_', paytm: 'ORD', phonepe: 'PPORD', gpay: 'GPORD' }[gateway] || 'ORD';
+  const prefixMap: Record<PaymentGateway, string> = { 
+    razorpay: 'order_', 
+    paytm: 'ORD', 
+    phonepe: 'PPORD', 
+    gpay: 'GPORD',
+    card: 'CARDORD',
+    cash: 'CASHORD',
+    insurance: 'INSORD',
+    netbanking: 'NBORD'
+  };
+  const prefix = prefixMap[gateway] || 'ORD';
   return `${prefix}${Date.now()}`;
 };
 
@@ -49,7 +69,7 @@ export interface PaymentVerifyResponse {
 // RAZORPAY INTEGRATION
 // ============================================
 export const razorpayService = {
-  async initiate(amount: number, _billId: string, _patientName: string, _email: string, _phone: string): Promise<PaymentInitResponse> {
+  async initiate(_amount: number, _billId: string, _patientName: string, _email: string, _phone: string): Promise<PaymentInitResponse> {
     await simulateDelay(500);
     const orderId = generateOrderId('razorpay');
     const paymentId = generateTransactionId('razorpay');
